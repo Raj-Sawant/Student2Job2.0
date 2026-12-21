@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Background: rounded square, dark charcoal -->
+  <rect width="48" height="48" rx="11" fill="#0d0d0f"/>
+  <rect width="48" height="48" rx="11" fill="url(#bggrad)" opacity="0.9"/>
+  <!-- S letterform -->
+  <path d="M14 17c0-3.3 2.7-6 6-6h8c3.3 0 6 2.7 6 6 0 2.4-1.4 4.5-3.5 5.5l-9 4.5C19.4 28 18 30.1 18 32.5c0 3 2.4 5.5 5.5 5.5H32"
+    stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Accent dot: amber -->
+  <circle cx="34" cy="14" r="4" fill="#f59e0b"/>
+  <defs>
+    <linearGradient id="bggrad" x1="0" y1="0" x2="48" y2="48">
+      <stop offset="0" stop-color="#1a1a2e"/>
+      <stop offset="1" stop-color="#0d0d0f"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+/* ── Outfit — geometric humanist, warm, non-AI feel ──────────────────── */
+@import "@fontsource/outfit/300.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+
+:root {
+  /* ── Surfaces — warm near-black, not cold navy ───────────────────── */
+  --bg:          #0d0d0f;          /* very dark warm charcoal */
+  --surface:     #141416;          /* card — clearly distinct from bg */
+  --surface-hi:  #1c1c20;          /* card hover */
+  --surface-mid: #111113;
+  --border:      rgba(255,255,255,0.075);
+  --border-hi:   rgba(255,255,255,0.14);
+
+  /* ── Accent: amber/warm-gold — zero purple/violet/indigo ──────────── */
+  /* Amber is warm, authoritative, associated with achievement.          */
+  /* Nothing about it says "AI generated".                               */
+  --accent:      #d97706;          /* amber-600 */
+  --accent-hi:   #f59e0b;          /* amber-400 */
+  --accent-low:  #92400e;          /* amber-800 */
+  --accent-dim:  rgba(217,119,6,0.12);
+  --accent-ring: rgba(217,119,6,0.22);
+
+  /* ── Type ────────────────────────────────────────────────────────── */
+  --text-primary:   #f2f2f0;        /* slightly warm white */
+  --text-secondary: #8a8a84;        /* warm gray */
+  --text-muted:     #48483e;        /* dark warm gray */
+
+  /* ── Easing (Emil Kowalski tokens) ───────────────────────────────── */
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* ── Fonts ───────────────────────────────────────────────────────── */
+  --font-display: "Outfit", var(--font-geist-sans, system-ui, sans-serif);
+  --font-body:    "Outfit", var(--font-geist-sans, system-ui, sans-serif);
+  --font-mono:    var(--font-geist-mono, ui-monospace, monospace);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }  /* Lenis handles smooth scroll */
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* All headings use Outfit */
+h1, h2, h3, h4 { font-family: var(--font-display); }
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(217,119,6,0.3); border-radius: 99px; }
+
+/* ── Selection ─────────────────────────────────────────────────────── */
+::selection { background: rgba(217,119,6,0.2); color: #fff; }
+
+/* ── Accent text ────────────────────────────────────────────────────── */
+.grad { color: var(--accent-hi); font-weight: 600; }
+
+/* ── Card ───────────────────────────────────────────────────────────── */
+.s2j-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 160ms var(--ease-out),
+              background   160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s2j-card:hover {
+    border-color: var(--border-hi);
+    background: var(--surface-hi);
+  }
+  .s2j-card:hover .card-surface { transform: translateY(-1px); }
+}
+
+.card-surface { transition: transform 200ms var(--ease-out); }
+
+/* ── Spotlight card effect ───────────────────────────────────────────── */
+.card-spotlight { --mx: 50%; --my: 50%; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card-spotlight::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(
+      280px circle at var(--mx) var(--my),
+      rgba(255,255,255,0.038) 0%,
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 280ms var(--ease-out);
+    pointer-events: none; z-index: 1; border-radius: inherit;
+  }
+  .card-spotlight:hover::before { opacity: 1; }
+}
+
+/* ── Button primary ─────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 11px 22px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #0d0d0f;
+  background: var(--accent-hi);
+  border: 1px solid rgba(245,158,11,0.3);
+  transition: background 130ms var(--ease-out), transform 110ms var(--ease-out);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: #fbbf24; }
+}
+.btn-primary:active   { transform: scale(0.97); }
+.btn-primary:disabled { opacity: .36; cursor: not-allowed; }
+
+/* ── Button ghost ───────────────────────────────────────────────────── */
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 11px 22px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 14px; font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border);
+  transition: border-color 130ms var(--ease-out),
+              color        130ms var(--ease-out),
+              transform    110ms var(--ease-out);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover { border-color: var(--border-hi); color: var(--text-primary); }
+}
+.btn-ghost:active { transform: scale(0.97); }
+
+/* ── Input ──────────────────────────────────────────────────────────── */
+.s2j-input {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-height: 44px;
+  /* 16px prevents iOS Safari auto-zoom on focus */
+  font-size: 16px;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+  transition: border-color 130ms var(--ease-out), box-shadow 130ms var(--ease-out);
+  outline: none;
+}
+.s2j-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+.s2j-input::placeholder { color: var(--text-muted); }
+.s2j-input-icon { padding-left: 42px; }
+textarea.s2j-input { resize: none; min-height: unset; }
+
+/* ── Spinner ─────────────────────────────────────────────────────────── */
+.spinner {
+  width: 16px; height: 16px;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-left-color: var(--accent-hi);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite; flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Page shell ─────────────────────────────────────────────────────── */
+.page-root { min-height: 100vh; background: var(--bg); position: relative; }
+
+/* Warm amber vignette — not blue, not grid */
+.page-grid {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 35% at 50% -5%, rgba(217,119,6,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 25% at 15% 100%, rgba(120,80,20,0.04) 0%, transparent 50%);
+}
+
+/* Utility */
+.z10  { position: relative; z-index: 10; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Entrance animations ────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.s2j-stagger > *:nth-child(1) { animation-delay:  0ms; }
+.s2j-stagger > *:nth-child(2) { animation-delay: 44ms; }
+.s2j-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.s2j-stagger > *:nth-child(4) { animation-delay: 110ms; }
+.s2j-stagger > *:nth-child(5) { animation-delay: 134ms; }
+.s2j-stagger > *:nth-child(6) { animation-delay: 154ms; }
+
+.s2j-page-header  { animation: fadeUp 300ms var(--ease-out) both; }
+.s2j-card-enter   { animation: fadeUp 260ms var(--ease-out) both; }
+.s2j-result-enter {
+  animation: fadeUp 240ms var(--ease-out) both;
+  @starting-style { opacity: 0; transform: translateY(8px); }
+}
+.s2j-score-bar-fill { transition: width 750ms var(--ease-out); }
+
+/* ── Page transition — blur wipe ────────────────────────────────────── */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(5px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0);   filter: blur(0);   }
+}
+.page-enter { animation: pageEnter 280ms var(--ease-out) both; }
+
+/* ── Number odometer ─────────────────────────────────────────────────── */
+@keyframes numberRoll {
+  from { opacity: 0; transform: translateY(60%); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+/* ── Shimmer skeleton ────────────────────────────────────────────────── */
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hi) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* ── Swarm canvas ────────────────────────────────────────────────────── */
+#swarm-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; opacity: 0.5;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .s2j-card-enter, .s2j-page-header, .s2j-result-enter, .page-enter {
+    animation-name: fadeIn;
+    animation-duration: 160ms;
+    animation-delay: 0ms !important;
+    filter: none !important;
+  }
+  .s2j-score-bar-fill { transition: width 280ms linear; }
+  .s2j-card          { transition: border-color 100ms linear; }
+  @media (hover: hover) and (pointer: fine) {
+    .s2j-card:hover .card-surface { transform: none; }
+  }
+  .btn-primary:active, .btn-ghost:active { transform: none; }
+}
+
+/* ── Mobile responsive utilities ────────────────────────────────────── */
+
+/* Safe-area insets for notched phones */
+.safe-pb { padding-bottom: env(safe-area-inset-bottom, 0); }
+.safe-pt { padding-top: env(safe-area-inset-top, 0); }
+
+/* Minimum tap target helper */
+.tap-target {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile-only: stack any flex row vertically */
+@media (max-width: 479px) {
+  .xs-col { flex-direction: column !important; }
+  .xs-full { width: 100% !important; }
+}
+
+/* Prevent text overflow on small screens */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Mobile padding override for dense cards on small screens */
+@media (max-width: 479px) {
+  .s2j-card-mobile-p { padding: 16px !important; }
+}

@@ -1,0 +1,5 @@
+[build.environment]
+  # The Firebase web API key is public by design: Next.js inlines NEXT_PUBLIC_*
+  # values into the browser bundle. Exempt only this key from secret scanning;
+  # every other secret is still checked.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_FIREBASE_API_KEY"

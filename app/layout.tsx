@@ -6,7 +6,7 @@ import { AuthProvider } from "@/lib/auth-context";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
-  title: "Student2Job — AI Placement Portal",
+  title: "Student2Job",
   description: "Real ML models for campus placement prep.",
   icons: [
     { rel: "icon", url: "/favicon.svg", type: "image/svg+xml" },

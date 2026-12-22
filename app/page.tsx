@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
 import {
   ScanLine, Mic2, Sparkles, CheckCircle2, Network, BrainCircuit, ArrowRight,
@@ -10,21 +10,22 @@ import Navbar from "@/components/Navbar";
 import NeuralPathWidget from "@/components/NeuralPathWidget";
 import MagneticButton from "@/components/MagneticButton";
 import SpotlightGrid from "@/components/SpotlightGrid";
+import type { FigureName } from "@/components/HairlineHero";
 
 const HairlineHero = dynamic(() => import("@/components/HairlineHero"), { ssr: false });
 const SwarmCanvas  = dynamic(() => import("@/components/SwarmCanvas"),  { ssr: false });
 
 // Motion variants
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 12, filter: "blur(5px)" },
   show:   { opacity: 1, y: 0,  filter: "blur(0px)",
             transition: { duration: 0.38, ease: [0.23, 1, 0.32, 1] } },
 };
-const container = {
+const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.07, delayChildren: 0.06 } },
 };
-const cardItem = {
+const cardItem: Variants = {
   hidden: { opacity: 0, y: 14 },
   show:   { opacity: 1, y: 0,
             transition: { duration: 0.3, ease: [0.23, 1, 0.32, 1] } },
@@ -57,7 +58,7 @@ function StatNumber({ value, label, delay = 0 }: { value: string; label: string;
 const features: {
   icon: React.ComponentType<{ style?: React.CSSProperties; className?: string }>;
   href: string; title: string; desc: string;
-  figure: "terrain"|"keyboard"|"branches"|"terminal"|"laptop"|"phone"|"turntable";
+  figure: FigureName;
   c: string;
 }[] = [
   { icon: ScanLine,     href: "/resume",     title: "Resume Scan",      figure: "cabinet",   c: "#a8a29e",
@@ -223,7 +224,7 @@ export default function HomePage() {
                   >
                     {/* Rendered only when card is in view — dynamic import per card */}
                     <HairlineHero
-                      figure={figure as "terrain"|"keyboard"|"branches"|"terminal"|"laptop"|"phone"|"turntable"}
+                      figure={figure}
                       intensity={0.45}
                       className="w-full h-full"
                     />

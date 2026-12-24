@@ -1,13 +1,10 @@
 services:
   - type: web
     name: student2job-ml
-    runtime: python
-    rootDir: ml-backend
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    runtime: docker
+    dockerfilePath: ml-backend/Dockerfile
+    dockerContext: ml-backend
     healthCheckPath: /health
     envVars:
       - key: ALLOWED_ORIGINS
         value: http://localhost:3000
-      - key: PYTHON_VERSION
-        value: 3.11.9
